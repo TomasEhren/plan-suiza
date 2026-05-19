@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Suiza · 19–23 Mayo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f2ea;
+  --surface: #fffaf2;
+  --surface-2: #f0e8db;
+  --ink: #1f1a14;
+  --ink-dim: #6b5d4a;
+  --ink-faint: #998a73;
+  --border: rgba(31, 26, 20, 0.12);
+  --border-strong: rgba(31, 26, 20, 0.28);
+  --terra: #b04a1f;
+  --terra-dim: rgba(176, 74, 31, 0.12);
+  --sage: #5a7a3a;
+  --sage-dim: rgba(90, 122, 58, 0.14);
+  --slate: #2d4760;
+  --slate-dim: rgba(45, 71, 96, 0.12);
+  --amber: #a86b00;
+  --amber-dim: rgba(168, 107, 0, 0.14);
+  --crimson: #8b2526;
+  --crimson-dim: rgba(139, 37, 38, 0.12);
+  --rain: #4a6b8a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1612;
+    --surface: #221c16;
+    --surface-2: #2a221b;
+    --ink: #f0e6d6;
+    --ink-dim: #b3a48d;
+    --ink-faint: #8a7a63;
+    --border: rgba(240, 230, 214, 0.12);
+    --border-strong: rgba(240, 230, 214, 0.28);
+    --terra: #e07a4b;
+    --terra-dim: rgba(224, 122, 75, 0.18);
+    --sage: #9bba6e;
+    --sage-dim: rgba(155, 186, 110, 0.18);
+    --slate: #7ba3c7;
+    --slate-dim: rgba(123, 163, 199, 0.18);
+    --amber: #e0b050;
+    --amber-dim: rgba(224, 176, 80, 0.18);
+    --crimson: #e07577;
+    --crimson-dim: rgba(224, 117, 119, 0.18);
+    --rain: #8aa8c4;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top left, rgba(176, 74, 31, 0.04), transparent 40%),
+    radial-gradient(ellipse at bottom right, rgba(90, 122, 58, 0.04), transparent 50%);
+}
+
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 32px 80px; }
+
+header.intro {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 em { color: var(--terra); font-style: italic; }
+
+/* === TABS NAV === */
+.tabs-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  padding: 16px 0;
+  margin: 0 -32px 32px;
+  padding-left: 32px;
+  padding-right: 32px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs-nav-inner {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+
+.tab-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-dim);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 90px;
+}
+
+.tab-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.tab-btn .tab-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--terra);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tab-btn .tab-label-sm {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.tab-btn .tab-weather {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* === PANES === */
+.tab-pane { display: none; }
+.tab-pane.active { display: block; animation: fadeIn 0.25s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* === OVERVIEW === */
+.summary-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+@media (max-width: 720px) { .summary-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+
+.stat-num { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--terra); }
+.stat-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-top: 6px; font-family: var(--font-mono); }
+
+.weather-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: auto repeat(5, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .weather-strip { grid-template-columns: repeat(5, 1fr); overflow-x: auto; }
+  .weather-label { display: none; }
+}
+
+.weather-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-right: 1px solid var(--border);
+  padding-right: 20px;
+  line-height: 1.4;
+}
+
+.weather-day { text-align: center; font-family: var(--font-mono); }
+.weather-day-name { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 4px; }
+.weather-day-date { font-size: 11px; color: var(--ink-faint); margin-bottom: 6px; }
+.weather-icon { font-size: 24px; margin: 4px 0; }
+.weather-temp { font-size: 12px; color: var(--ink); font-weight: 500; }
+.weather-cond { font-size: 10px; color: var(--ink-faint); margin-top: 4px; line-height: 1.3; }
+.weather-day.best { background: var(--sage-dim); border-radius: 4px; padding: 6px 4px; }
+.weather-day.bad { background: rgba(74, 107, 138, 0.12); border-radius: 4px; padding: 6px 4px; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 14px;
+}
+
+.section-label::before { content: ''; width: 28px; height: 1px; background: var(--ink-dim); }
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.1;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.callout {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-left: 3px solid var(--terra);
+  border-radius: 2px;
+}
+.callout-title { font-family: var(--font-display); font-size: 20px; margin: 0 0 8px; font-weight: 400; }
+.callout p { margin: 0 0 6px; color: var(--ink-dim); font-size: 13.5px; line-height: 1.55; }
+.callout p:last-child { margin-bottom: 0; }
+.callout strong { color: var(--ink); font-weight: 600; }
+.callout a { color: var(--terra); }
+
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .ref-grid { grid-template-columns: 1fr; } }
+
+.ref-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px 24px; }
+.ref-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 400; margin: 0 0 14px; }
+
+.ref-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.ref-list li { padding: 7px 0; border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; }
+.ref-list li:last-child { border-bottom: none; }
+.ref-list .label { color: var(--ink); font-weight: 500; }
+.ref-list .value { color: var(--ink-dim); font-family: var(--font-mono); font-size: 12px; }
+
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 2px; letter-spacing: 0.04em; }
+.badge-open { background: var(--sage-dim); color: var(--sage); }
+.badge-closed { background: var(--crimson-dim); color: var(--crimson); }
+
+.decision-flow { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px 24px; margin: 16px 0 28px; }
+.flow-row { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--border); align-items: baseline; }
+.flow-row:last-child { border-bottom: none; }
+.flow-cond { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); }
+.flow-action { font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+.flow-action strong { color: var(--terra); }
+.flow-action a { color: var(--terra); }
+
+/* === DAY PANE === */
+.day-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--terra);
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 720px) { .day-hero { grid-template-columns: 1fr; gap: 12px; padding: 22px; } }
+
+.day-hero.day-good { border-left-color: var(--sage); }
+.day-hero.day-rain { border-left-color: var(--rain); }
+.day-hero.day-best { border-left-color: var(--terra); box-shadow: 0 4px 16px -8px rgba(176, 74, 31, 0.2); }
+
+.day-big-num { font-family: var(--font-display); font-size: 72px; line-height: 0.9; color: var(--terra); font-style: italic; }
+@media (max-width: 720px) { .day-big-num { font-size: 52px; } }
+
+.day-title-wrap { min-width: 0; }
+.day-date { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 4px; }
+.day-title { font-family: var(--font-display); font-size: 32px; line-height: 1.05; margin: 0 0 6px; }
+.day-subtitle { font-size: 13px; color: var(--ink-dim); }
+
+.day-weather-block { text-align: right; font-family: var(--font-mono); }
+.day-weather-block .icon { font-size: 28px; margin-bottom: 4px; }
+.day-weather-block .temp { font-size: 16px; color: var(--ink); font-weight: 500; }
+.day-weather-block .cond { font-size: 11px; color: var(--ink-dim); margin-top: 2px; }
+@media (max-width: 720px) { .day-weather-block { text-align: left; } }
+
+.day-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+}
+
+@media (max-width: 720px) { .day-body { grid-template-columns: 1fr; } }
+
+.day-plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-header { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+
+.activity {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.activity:last-child { border-bottom: none; }
+
+.activity-time { font-family: var(--font-mono); font-size: 11px; color: var(--terra); letter-spacing: 0.05em; padding-top: 2px; }
+.activity-content { min-width: 0; }
+.activity-name { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; }
+.activity-desc { font-size: 13px; color: var(--ink-dim); line-height: 1.6; }
+.activity-desc strong { color: var(--ink); font-weight: 600; }
+.activity-desc em { color: var(--ink); font-style: italic; }
+.activity-link { font-family: var(--font-mono); font-size: 11px; color: var(--terra); text-decoration: none; border-bottom: 1px dotted var(--terra); margin-right: 8px; display: inline-block; margin-top: 8px; }
+.activity-link:hover { background: var(--terra-dim); }
+
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 2px; letter-spacing: 0.04em; margin-right: 4px; vertical-align: middle; }
+.tag-drive { background: var(--slate-dim); color: var(--slate); }
+.tag-hike { background: var(--sage-dim); color: var(--sage); }
+.tag-water { background: var(--rain); color: white; }
+.tag-view { background: var(--terra-dim); color: var(--terra); }
+.tag-town { background: var(--amber-dim); color: var(--amber); }
+.tag-sleep { background: rgba(139, 37, 38, 0.12); color: var(--crimson); }
+.tag-meal { background: rgba(168, 107, 0, 0.18); color: var(--amber); }
+.tag-extra { background: rgba(155, 186, 110, 0.18); color: var(--sage); border: 1px dashed currentColor; }
+.tag-culture { background: rgba(74, 107, 138, 0.18); color: var(--rain); }
+
+/* Extras section within a day */
+.extras-block {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  border-left: 2px dashed var(--sage);
+}
+
+.extras-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+.extras-block .activity { padding: 10px 0; }
+.extras-block .activity:last-child { border-bottom: none; }
+
+.day-side { display: flex; flex-direction: column; gap: 16px; }
+
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 20px;
+}
+
+.side-card.bad-weather { border-left: 2px solid var(--rain); }
+.side-card.sleep { border-left: 2px solid var(--crimson); }
+.side-card.tip { border-left: 2px solid var(--amber); }
+
+.side-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+}
+
+.side-title.bad-weather { color: var(--rain); }
+.side-title.sleep { color: var(--crimson); }
+.side-title.tip { color: var(--amber); }
+
+.side-content { font-size: 13px; color: var(--ink-dim); line-height: 1.55; }
+.side-content strong { color: var(--ink); font-weight: 600; }
+.side-content a { color: var(--terra); text-decoration: none; border-bottom: 1px dotted var(--terra); }
+
+.sleep-spot { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface-2); border-radius: 3px; }
+.sleep-spot-name { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+.sleep-spot-info { font-size: 11px; color: var(--ink-dim); font-family: var(--font-mono); }
+
+/* Day jump prev/next */
+.day-nav-bottom {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.day-nav-btn {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-dim);
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.18s;
+}
+
+.day-nav-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
+.day-nav-btn.disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+footer.outro {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+footer a { color: var(--terra); text-decoration: none; border-bottom: 1px dotted var(--terra); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="intro">
+    <div class="eyebrow">Camper Van · Bern → Bern · Berner Oberland · 19–23 mayo 2026</div>
+    <h1>El plan, <em>día por día</em>.</h1>
+  </header>
+
+  <nav class="tabs-nav">
+    <div class="tabs-nav-inner">
+      <button class="tab-btn active" data-tab="overview">
+        <span class="tab-label-sm">Overview</span>
+        <span class="tab-num" style="font-size: 16px; padding-top: 2px;">★</span>
+      </button>
+      <button class="tab-btn" data-tab="comida">
+        <span class="tab-label-sm">Comida</span>
+        <span class="tab-num" style="font-size: 16px; padding-top: 2px;">🧀</span>
+      </button>
+      <button class="tab-btn" data-tab="day1">
+        <span class="tab-label-sm">Mar 19</span>
+        <span class="tab-num">01</span>
+        <span class="tab-weather">⛅</span>
+      </button>
+      <button class="tab-btn" data-tab="day2">
+        <span class="tab-label-sm">Mié 20</span>
+        <span class="tab-num">02</span>
+        <span class="tab-weather">🌧️</span>
+      </button>
+      <button class="tab-btn" data-tab="day3">
+        <span class="tab-label-sm">Jue 21</span>
+        <span class="tab-num">03</span>
+        <span class="tab-weather">⛅</span>
+      </button>
+      <button class="tab-btn" data-tab="day4">
+        <span class="tab-label-sm">Vie 22</span>
+        <span class="tab-num">04</span>
+        <span class="tab-weather">☀️</span>
+      </button>
+      <button class="tab-btn" data-tab="day5">
+        <span class="tab-label-sm">Sáb 23</span>
+        <span class="tab-num">05</span>
+        <span class="tab-weather">⛅</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ OVERVIEW ============ -->
+  <div class="tab-pane active" id="overview">
+
+    <div class="summary-stats">
+      <div class="stat-block"><div class="stat-num">5</div><div class="stat-label">Días</div></div>
+      <div class="stat-block"><div class="stat-num">~280</div><div class="stat-label">Km totales</div></div>
+      <div class="stat-block"><div class="stat-num">4</div><div class="stat-label">Hikes</div></div>
+      <div class="stat-block"><div class="stat-num">~330</div><div class="stat-label">CHF activities</div></div>
+    </div>
+
+    <div class="section-label">Pickup de la van</div>
+    <h2>Cómo llegar a Roadsurfer Schüpfen</h2>
+
+    <div class="ref-grid">
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <h3>📍 Ubicación</h3>
+        <p style="font-size: 14px; color: var(--ink); line-height: 1.55; margin: 0 0 8px;">
+          <strong>Sägestrasse 24<br>3054 Schüpfen, Switzerland</strong>
+        </p>
+        <p style="font-size: 12.5px; color: var(--ink-dim); margin: 0 0 12px;">
+          Schüpfen está ~15 km al norte de Bern. No es Bern centro — tenelo en cuenta para el tiempo de llegada.
+        </p>
+        <a class="activity-link" href="https://maps.google.com/?q=Sägestrasse+24+3054+Schüpfen+Switzerland" target="_blank">map ↗</a>
+        <a class="activity-link" href="https://tutorial.roadsurfer.com/es/surfer-suite" target="_blank">tutorial coche ↗</a>
+      </div>
+      <div class="ref-card" style="border-left: 3px solid var(--slate);">
+        <h3>🚆 Cómo llegar en tren</h3>
+        <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">
+          Desde la estación de Bern (Bahnhof), tomar la línea <strong>S3 dirección Biel/Bienne</strong>. Bajarse en <strong>Schüpfen</strong>.
+        </p>
+        <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">
+          Desde la estación de Schüpfen: <strong>10 min a pie</strong> hasta el centro de Roadsurfer.
+        </p>
+        <p style="font-size: 12px; color: var(--ink-faint); margin: 0;">
+          Frecuencia tren ~ cada 30 min · ~CHF 9 ida.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 20px;">
+      <h3 class="callout-title">⏰ Horario pickup</h3>
+      <p>Pickup confirmado a las <strong>16:00</strong>. Voy a intentar adelantarlo — si lo consigo, reordeno el día. Por ahora el plan asume llegada a Schüpfen ~15:30-16:00.</p>
+      <p><strong>Tutorial del coche</strong> (manual Roadsurfer Surfer Suite): <a href="https://tutorial.roadsurfer.com/es/surfer-suite" target="_blank">tutorial.roadsurfer.com/es/surfer-suite</a> — revisarlo antes del pickup para acelerar la entrega y conocer el equipo.</p>
+    </div>
+
+    <div class="section-label">Clima</div>
+    <h2>Pronóstico MeteoSwiss</h2>
+
+    <div class="weather-strip">
+      <div class="weather-label">Actualizado<br>15 mayo</div>
+      <div class="weather-day"><div class="weather-day-name">Mar</div><div class="weather-day-date">19.05</div><div class="weather-icon">⛅</div><div class="weather-temp">13° / 4°</div><div class="weather-cond">Intervalos<br>soleados</div></div>
+      <div class="weather-day bad"><div class="weather-day-name">Mié</div><div class="weather-day-date">20.05</div><div class="weather-icon">🌧️</div><div class="weather-temp">13° / 4°</div><div class="weather-cond">Algunos<br>chubascos</div></div>
+      <div class="weather-day"><div class="weather-day-name">Jue</div><div class="weather-day-date">21.05</div><div class="weather-icon">⛅</div><div class="weather-temp">14° / 5°</div><div class="weather-cond">Soleado<br>parcial</div></div>
+      <div class="weather-day best"><div class="weather-day-name">Vie</div><div class="weather-day-date">22.05</div><div class="weather-icon">☀️</div><div class="weather-temp">15° / 5°</div><div class="weather-cond">Soleado<br>(el mejor)</div></div>
+      <div class="weather-day"><div class="weather-day-name">Sáb</div><div class="weather-day-date">23.05</div><div class="weather-icon">⛅</div><div class="weather-temp">14° / 4°</div><div class="weather-cond">Fuera<br>pronóstico</div></div>
+    </div>
+
+    <div class="callout">
+      <h3 class="callout-title">Cómo usar este plan</h3>
+      <p>Los días con <strong>cielo despejado</strong> se asignan a los <strong>drives panorámicos y hikes de altura</strong>. Los días con <strong>lluvia</strong> a <strong>cascadas y desfiladeros</strong> (no necesitan buen tiempo).</p>
+      <p><strong>Re-verificá clima cada mañana</strong> en <a href="https://www.meteoswiss.admin.ch/local-forecasts/interlaken/3800.html" target="_blank">meteoswiss.admin.ch</a>. Si cambia, intercambiá días — el plan está diseñado para ser reordenable.</p>
+    </div>
+
+    <div class="section-label">Si el clima cambia</div>
+    <h2>Decisiones rápidas</h2>
+
+    <div class="decision-flow">
+      <div class="flow-row"><div class="flow-cond">SOL EN MIÉ</div><div class="flow-action">Intercambia <strong>Mié ↔ Vie</strong>. Haz Grimsel drive el miércoles, deja cascadas para viernes.</div></div>
+      <div class="flow-row"><div class="flow-cond">LLUVIA EN VIE</div><div class="flow-action">Sustituí Grimsel por <strong>Aareschlucht + Rosenlauischlucht</strong>. Drive Grimsel solo merece con sol.</div></div>
+      <div class="flow-row"><div class="flow-cond">NUBES BAJAS</div><div class="flow-action">First/Schilthorn = inútil. Cambia a <strong>Harder Kulm</strong>, valley walks, o <strong>Rosenlaui → Schwarzwaldalp</strong>.</div></div>
+      <div class="flow-row"><div class="flow-cond">FRÍO + NIEVE</div><div class="flow-action">Si hay nieve encima de 1500m, evitá cresta. Quedate en cascadas y valle.</div></div>
+      <div class="flow-row"><div class="flow-cond">PASO CERRADO</div><div class="flow-action">Check <a href="https://www.alpen-paesse.ch/" target="_blank">alpen-paesse.ch</a>. Si Grimsel cierra: <strong>Jaunpass + Gstaad + Lauenensee</strong>.</div></div>
+    </div>
+
+    <div class="section-label">Referencia rápida</div>
+    <h2>Datos clave</h2>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>Estado de telecabinas</h3>
+        <ul class="ref-list">
+          <li><span class="label">First (Bachalpsee)</span><span class="value"><span class="badge badge-open">ABIERTO</span></span></li>
+          <li><span class="label">Schilthorn / Mürren</span><span class="value"><span class="badge badge-closed">hasta 22 may</span></span></li>
+          <li><span class="label">Männlichen</span><span class="value"><span class="badge badge-closed">hasta 22 may</span></span></li>
+          <li><span class="label">Harder Kulm</span><span class="value"><span class="badge badge-open">ABIERTO</span></span></li>
+          <li><span class="label">Schynige Platte</span><span class="value"><span class="badge badge-closed">hasta 6 jun</span></span></li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Estado de pasos</h3>
+        <ul class="ref-list">
+          <li><span class="label">Grimsel</span><span class="value"><span class="badge badge-open">ABIERTO</span></span></li>
+          <li><span class="label">Susten</span><span class="value"><span class="badge badge-closed">jun</span></span></li>
+          <li><span class="label">Furka</span><span class="value"><span class="badge badge-closed">1 jun</span></span></li>
+          <li><span class="label">Jaunpass</span><span class="value"><span class="badge badge-open">todo año</span></span></li>
+          <li><span class="label">Brünig</span><span class="value"><span class="badge badge-open">todo año</span></span></li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Tickets &amp; entradas</h3>
+        <ul class="ref-list">
+          <li><span class="label">Firstbahn ida-vuelta</span><span class="value">CHF 76</span></li>
+          <li><span class="label">Trümmelbachfälle</span><span class="value">CHF 14</span></li>
+          <li><span class="label">Aareschlucht</span><span class="value">CHF 12</span></li>
+          <li><span class="label">Reichenbachfälle funicular</span><span class="value">CHF 12</span></li>
+          <li><span class="label">Rosenlauischlucht</span><span class="value">CHF 12</span></li>
+          <li><span class="label">Schilthorn</span><span class="value">CHF 110</span></li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Pernoctes</h3>
+        <ul class="ref-list">
+          <li><span class="label">Camping Jungfrau (Lauterbrunnen)</span><span class="value">~CHF 50</span></li>
+          <li><span class="label">Lütschental P4N</span><span class="value">CHF 40</span></li>
+          <li><span class="label">Brienzersee P4N</span><span class="value">CHF 0-25</span></li>
+          <li><span class="label">Grillplatz / pasos montaña</span><span class="value">gratis · tolerado</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">Pernoctar en Suiza</div>
+    <h2>Estrategia real (cantón Bern)</h2>
+
+    <div class="callout">
+      <p><strong>La buena noticia:</strong> el cantón Bern (donde estás todo el viaje) <strong>permite pernoctas individuales en vehículos</strong>. No es ilegal dormir en la van, solo está regulado.</p>
+      <p><strong>La mala:</strong> <strong>Jungfrau, Grindelwald, Lauterbrunnen e Interlaken</strong> tienen muchísimas restricciones locales. Multas frecuentes en parkings turísticos del epicentro.</p>
+      <p><strong>La regla práctica:</strong> alejate 30-45 min de las zonas turísticas y vas a encontrar spots tolerados sin problema. Tres tipos de spot legítimos:</p>
+    </div>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>🍖 Grillplatz</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">Áreas públicas de barbacoa con mesas y parking. Toleradas para 1 noche. Filtrar en Park4Night por "Grillplatz" o buscar en Google Maps "Feuerstelle".</p>
+        <p style="font-size: 12px; color: var(--ink-faint); margin: 0;">Sin servicios pero gratis y legal.</p>
+      </div>
+      <div class="ref-card">
+        <h3>⛰️ Pasos de montaña</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">Casi siempre podés pernoctar libre en parkings de pasos alpinos. <strong>Aplica al Grimsel</strong> — perfecto para tu Día 4 noche.</p>
+        <p style="font-size: 12px; color: var(--ink-faint); margin: 0;">Spot Grimsel Hospiz parking · gratis.</p>
+      </div>
+      <div class="ref-card">
+        <h3>🚜 Granjas (Bauernhof)</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">Privadas, dueños permiten pernocta por CHF 10-25 (o donación). Filtrar Park4Night por "ferme" o usar Nomady.camp.</p>
+        <p style="font-size: 12px; color: var(--ink-faint); margin: 0;">Suelen tener algún servicio (agua, baño).</p>
+      </div>
+      <div class="ref-card">
+        <h3>🏕️ Campings pago</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 10px;">CHF 35-55. Para las noches con servicios (ducha, electricidad, lavarropas). Tu Día 2 en Camping Jungfrau.</p>
+        <p style="font-size: 12px; color: var(--ink-faint); margin: 0;">No abusar — limitar a 1-2 noches.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Apps imprescindibles</div>
+    <h2>Lo que va en el celu</h2>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>🌧️ Clima &amp; navegación</h3>
+        <ul class="ref-list">
+          <li><span class="label">MeteoSwiss</span><span class="value">clima oficial</span></li>
+          <li><span class="label">SwitzerlandMobility</span><span class="value">★ senderos oficiales offline</span></li>
+          <li><span class="label">Maps.me</span><span class="value">mapas offline alt</span></li>
+          <li><span class="label">Google Maps offline</span><span class="value">descargar zona Bern</span></li>
+          <li><span class="label">alpen-paesse.ch (web)</span><span class="value">estado de pasos</span></li>
+          <li><span class="label">jungfrau.ch/live</span><span class="value">operating telecabinas</span></li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>🚐 Camper life</h3>
+        <ul class="ref-list">
+          <li><span class="label">Park4Night</span><span class="value">spots de pernocte</span></li>
+          <li><span class="label">Nomady.camp</span><span class="value">granjas baratas CH</span></li>
+          <li><span class="label">Closca Water</span><span class="value">fuentes agua gratis</span></li>
+          <li><span class="label">EasyPark</span><span class="value">pagar parking con tarjeta</span></li>
+          <li><span class="label">iOverlander</span><span class="value">backup pernocte</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 32px;">
+      <h3 class="callout-title">★ App SwitzerlandMobility (la mejor para senderos)</h3>
+      <p>App oficial gratis del país. Tiene las <strong>1500+ rutas oficiales suizas</strong> con descarga offline. Mejor que Maps.me para Suiza específicamente porque incluye estado de los senderos (abierto/cerrado por nieve/avalanchas). No requiere login. iOS + Android.</p>
+      <p style="font-size: 12.5px;"><a href="https://www.schweizmobil.ch/en" target="_blank">schweizmobil.ch</a> · usar nombre alemán "SchweizMobil" en App Store si no aparece.</p>
+    </div>
+
+    <div class="callout" style="margin-top: 16px; border-left-color: var(--sage);">
+      <h3 class="callout-title" style="color: var(--sage);">★ Camping Card Berner Oberland (GRATIS)</h3>
+      <p>Te la dan automáticamente al hacer check-in en <strong>cualquier camping de la región</strong> — incluido tu Camping Jungfrau del Día 2. Da descuentos en: telecabinas (First, Niederhorn, Harder Kulm), barcos del lago Thun, museos (Ballenberg), Sigriswil Panoramabrücke, atracciones varias.</p>
+      <p style="font-size: 12.5px;">Pedila al hacer check-in. <a href="https://www.campingcard-berneroberland.ch/" target="_blank">campingcard-berneroberland.ch</a></p>
+    </div>
+
+    <div class="callout" style="margin-top: 16px;">
+      <h3 class="callout-title">Antes de salir</h3>
+      <p><strong>Sacar seguro de viaje</strong> — la sanidad suiza no es gratis para extranjeros. Cualquier urgencia se paga full price. Heymondo / IATI / Mondo / Chapka ~€20 por 5 días.</p>
+      <p><strong>Avisos generales:</strong> tormentas vespertinas frecuentes en primavera/verano (mirá clima a la mañana). Llevar bidón de agua: en Suiza las fuentes públicas tienen agua potable y la app Closca Water te las muestra.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ COMIDA ============ -->
+  <div class="tab-pane" id="comida">
+
+    <div class="section-label">Cocina suiza</div>
+    <h2>Lo que tenés que probar</h2>
+
+    <p style="font-size: 15px; color: var(--ink-dim); margin: 0 0 24px; max-width: 720px; line-height: 1.6;">
+      Seis platos imperdibles del Berner Oberland, bebidas locales para acompañar y un plan de qué cenar cada noche aprovechando lo bueno sin reventar presupuesto.
+    </p>
+
+    <div class="ref-grid" style="grid-template-columns: 1fr;">
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">01</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Rösti</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag tag-extra" style="border: none; background: var(--sage-dim);">PATATA</span>
+              <span class="tag tag-culture">EMBLEMA DE BERN</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              Tortilla de papa rallada y dorada en sartén. Plato bandera de Bern. Se come simple o <strong>"à la maison"</strong> con huevo frito, tocino y queso encima. Tan icónico que existe la "Röstigraben" — frontera cultural entre Suiza alemana y francesa.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Bern: Restaurant Della Casa</strong> (clásico desde 1892) ·
+              <strong>Grindelwald: Onkel Tom's Hütte</strong>
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 18–25</span>
+        </div>
+      </div>
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">02</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Fondue moitié-moitié</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag" style="background: var(--amber-dim); color: var(--amber);">QUESO</span>
+              <span class="tag" style="background: var(--sage-dim); color: var(--sage);">ALPINO</span>
+              <span class="tag" style="background: var(--crimson); color: white;">CULT</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              Caldera (caquelon) sobre llama con <strong>Gruyère + Vacherin Fribourgeois</strong> derretidos en vino blanco + ajo + kirsch. Pan en cubitos clavado en tenedor largo. Ritual comunal. <strong>Regla:</strong> el que pierde el pan en el queso paga la ronda siguiente.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Lauterbrunnen: Hotel Oberland</strong> ·
+              <strong>Grindelwald: Restaurant Rancho</strong> (rústico)
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 28–38 pp</span>
+        </div>
+      </div>
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">03</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Raclette</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag" style="background: var(--amber-dim); color: var(--amber);">QUESO</span>
+              <span class="tag" style="background: var(--sage-dim); color: var(--sage);">ALPINO</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              Media rueda de queso raclette calentada. El queso derretido se raspa sobre <strong>papas hervidas calientes</strong>. Acompañado con pepinillos en vinagre, cebollitas y a veces jamón crudo. Más informal que el fondue — porciones pequeñas continuas.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Grindelwald: Le Petit Chalet</strong> ·
+              <strong>Mürren: Eiger Guesthouse</strong> (si vas a Schilthorn)
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 30–40 pp</span>
+        </div>
+      </div>
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">04</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Älplermagronen</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag" style="background: var(--sage-dim); color: var(--sage);">ALPINO</span>
+              <span class="tag" style="background: var(--amber-dim); color: var(--amber);">QUESO</span>
+              <span class="tag" style="background: var(--crimson); color: white;">JOYA</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              "Macarrones del pastor": <strong>pasta + papa + crema + queso de montaña + cebolla frita</strong> crocante. <strong>Se sirve obligatoriamente con compota de manzana al lado</strong> — el dulce balancea la grasa. Es la cocina alpina en su forma más honesta. Después de un hike, perfecto.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Grindelwald: Hotel Wetterhorn</strong> (post-Bachalpsee Día 3) ·
+              <strong>Brienz: Steinbock</strong>
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 20–28</span>
+        </div>
+      </div>
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">05</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Berner Platte</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag" style="background: rgba(139, 37, 38, 0.12); color: var(--crimson);">CARNE</span>
+              <span class="tag tag-culture">EMBLEMA DE BERN</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              Bandeja gigante con <strong>chucrut + frijoles + panceta + salchicha + jamón + lengua + costillas de cerdo</strong>. Origen: celebración tras la batalla de Neuenegg (1798). Pedí porción pequeña para 1, la "grande" alimenta 2-3. Tradicional para almuerzo.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Bern: Kornhauskeller</strong> (bodega histórica) ·
+              <strong>Bern: Restaurant Lötschberg</strong> (post-devolución Día 5)
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 35–48</span>
+        </div>
+      </div>
+
+      <div class="ref-card" style="border-left: 3px solid var(--terra);">
+        <div style="display: grid; grid-template-columns: 60px 1fr auto; gap: 18px; align-items: baseline;">
+          <span style="font-family: var(--font-display); font-size: 48px; line-height: 0.9; color: var(--terra); font-style: italic;">06</span>
+          <div>
+            <h3 style="font-size: 26px; margin: 0 0 4px;">Meringue mit Brienzer Doppelrahm</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag" style="background: var(--terra-dim); color: var(--terra);">POSTRE</span>
+              <span class="tag" style="background: var(--crimson); color: white;">OBLIGATORIO</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 12px;">
+              Merengue suizo gigante con <strong>la crema doble de Brienz</strong> (45% materia grasa, la más rica del mundo). La zona del lago Brienz es famosa por sus vacas Eringer y calidad lechera. El merengue se inventó cerca de aquí en 1600.
+            </p>
+            <p style="font-size: 13px; color: var(--ink); margin: 0;">
+              <strong style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;">DÓNDE · </strong>
+              <strong>Brienz: Café Mary's</strong> (clásico) ·
+              <strong>Brienz: Bäckerei Hofstetter</strong>
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 13px; color: var(--terra); background: var(--terra-dim); padding: 4px 10px; border-radius: 3px; white-space: nowrap;">CHF 9–14</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-label">Bonus</div>
+    <h2>Más para probar</h2>
+
+    <div class="ref-grid">
+
+      <div class="ref-card">
+        <h3>🌭 Comidas extra (sin restaurante)</h3>
+        <ul class="ref-list">
+          <li><span class="label">Cervelat asado al fuego<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Salchicha nacional. Partir en cruz las puntas. Buscar áreas de picnic con grill.</span></span><span class="value">CHF 2-3</span></li>
+          <li><span class="label">Bratwurst + Bürli<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Salchicha de ternera + pan crocante + mostaza dulce. En carritos callejeros.</span></span><span class="value">CHF 6-9</span></li>
+          <li><span class="label">Bündnerfleisch<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Carne curada similar a cecina, más fina. Vacuum-pack en super.</span></span><span class="value">super</span></li>
+          <li><span class="label">Bircher Müesli<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Inventado en Zurich. Avena + manzana rallada + nueces + yogur. Desayuno en café.</span></span><span class="value">CHF 8-12</span></li>
+        </ul>
+      </div>
+
+      <div class="ref-card">
+        <h3>🍺 Bebidas locales</h3>
+        <ul class="ref-list">
+          <li><span class="label">Rivella<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Bebida nacional hecha de suero de leche. Suena raro, es bueno. Roja o azul (light).</span></span><span class="value">CHF 2-3</span></li>
+          <li><span class="label">Rugenbräu<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Cerveza local de Interlaken, marca dominante en el Berner Oberland.</span></span><span class="value">CHF 3-5</span></li>
+          <li><span class="label">Williamsbirne<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Aguardiente de pera (40°). Digestivo clásico después de fondue/raclette.</span></span><span class="value">CHF 6-10</span></li>
+          <li><span class="label">Appenzeller Alpenbitter<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Licor herbal amargo, 29 hierbas alpinas. Pegote intenso.</span></span><span class="value">CHF 5-8</span></li>
+          <li><span class="label">Heisse Schoggi<br><span style="font-weight: 400; font-size: 12px; color: var(--ink-dim);">Chocolate caliente real, con chocolate fundido (no en polvo). Post-hike frío.</span></span><span class="value">CHF 5-7</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-label">Plan de degustación</div>
+    <h2>Qué probar cada día</h2>
+
+    <div class="decision-flow">
+      <div class="flow-row">
+        <div class="flow-cond">MAR 19 · NOCHE</div>
+        <div class="flow-action">Llegada tranquila — picnic en van con embutidos de España. <strong>Reservar restaurantes</strong> para los días siguientes.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-cond">MIÉ 20 · NOCHE</div>
+        <div class="flow-action">Cena en Camping Jungfrau (cocinar). <strong>Saltar restaurante</strong> — aprovechás la cocina y ahorrás CHF 60+.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-cond">JUE 21 · NOCHE</div>
+        <div class="flow-action">Post-Bachalpsee: <strong>Älplermagronen en Hotel Wetterhorn</strong> (Grindelwald). Te lo merecés. Con Rugenbräu o Williamsbirne de digestivo.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-cond">VIE 22 · TARDE</div>
+        <div class="flow-action">Parada en Brienz volviendo del Grimsel → <strong>Meringue + Doppelrahm en Café Mary's</strong>. Imperdible. Cena ligera en van.</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-cond">SÁB 23 · ALMUERZO</div>
+        <div class="flow-action">Post-devolución van: <strong>Rösti</strong> en Della Casa o <strong>Berner Platte</strong> en Lötschberg. Cerveza local de cierre.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Notas prácticas</div>
+    <h2>Lo que conviene saber</h2>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>Reservar siempre</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">Los restaurantes buenos en la zona se llenan, sobre todo vie/sáb. Reservá por teléfono o booking el día anterior.</p>
+      </div>
+      <div class="ref-card">
+        <h3>Horarios</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">Cocina abierta solo <strong>11:30-14:00 y 18:00-21:30</strong>. Llegando 14:30 te quedás sin comer caliente.</p>
+      </div>
+      <div class="ref-card">
+        <h3>Propina</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">No obligatoria (servicio incluido), pero se redondea hacia arriba 5-10% si te trataron bien.</p>
+      </div>
+      <div class="ref-card">
+        <h3>Hahnenwasser (agua del grifo)</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">100% potable. En restaurantes podés pedir <strong>"Hahnenwasser"</strong> y suele ser gratis. Ahorrás CHF 5-8 por comida.</p>
+      </div>
+      <div class="ref-card">
+        <h3>Fondue/Raclette estacional</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">Algunos restaurantes los sirven solo de oct-abr. Verificá web/teléfono antes de ir en mayo.</p>
+      </div>
+      <div class="ref-card">
+        <h3>Tarjeta vs efectivo</h3>
+        <p style="font-size: 13px; color: var(--ink-dim); margin: 0; line-height: 1.55;">Tarjeta funciona en todos lados. Llevá ~CHF 50 en efectivo para fuentes, parking pequeño, propina.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ DAY 1 ============ -->
+  <div class="tab-pane" id="day1">
+    <div class="day-hero">
+      <div class="day-big-num">01</div>
+      <div class="day-title-wrap">
+        <div class="day-date">Martes 19 mayo · Llegada (pickup 16:00)</div>
+        <h3 class="day-title">Bern → Lauterbrunnen + hike Staubbachfall</h3>
+        <div class="day-subtitle">Traslado + hike sunset · ~70 km</div>
+      </div>
+      <div class="day-weather-block">
+        <div class="icon">⛅</div>
+        <div class="temp">13° / 4°</div>
+        <div class="cond">Intervalos soleados</div>
+      </div>
+    </div>
+
+    <div class="day-body">
+      <div class="day-plan">
+        <div class="plan-header">Plan del día</div>
+        <div class="activity">
+          <div class="activity-time">AM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">LIBRE</span> Mañana en Bern</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> recorrer el casco viejo de Bern (UNESCO). Es compacto, en 2-3h lo abarcás todo.
+              <br><br>
+              <strong>Imperdibles:</strong> <strong>Zytglogge</strong> (torre del reloj astronómico del s.XV, animación cada hora), <strong>Münster</strong> (catedral, subir la torre), <strong>Bärenpark</strong> (parque con osos vivos junto al río), arcadas de Marktgasse y Kramgasse.
+              <br><br>
+              <strong>Coste:</strong> casi todo gratis. Subir Münster CHF 5. Mercado en Bundesplatz si es martes.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Zytglogge+Bern" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">16:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">PICKUP</span> Recogida van en Schüpfen</div>
+            <div class="activity-desc">
+              <strong>Dirección:</strong> Sägestrasse 24, 3054 Schüpfen (Roadsurfer). Detalles de cómo llegar + tutorial del coche en tab <strong>Overview</strong>.
+              <br><br>
+              Revisión rápida del vehículo. Reservá ~45 min.
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">17:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">DRIVE</span> Schüpfen → Lauterbrunnen</div>
+            <div class="activity-desc">~1h30 por autopista (Schüpfen está al norte de Bern). Pasar Bern, Thun e Interlaken, entrar al valle. Llegada ~18:30.</div>
+            <a class="activity-link" href="https://maps.google.com/?q=Schüpfen+to+Lauterbrunnen" target="_blank">ruta ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">18:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-hike">HIKE</span> Lauterbrunnen → Lochbrücke → Staubbachfall</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> hike de bienvenida al valle. Salir caminando desde el pueblo, sendero que sigue el <strong>río Weisse Lütschine</strong> hasta el puente Lochbrücke, luego subir hacia el <strong>Staubbachfall Gallery</strong> — una pasarela tallada en la roca <strong>DETRÁS de la cascada de 300m</strong>.
+              <br><br>
+              <strong>Datos:</strong> 5.3 km loop · 2-2.5h · dificultad media (subida moderada al final). Gallery abre <strong>solo mayo-octubre</strong>, llegás justo a tiempo.
+              <br><br>
+              <strong>Por qué al atardecer:</strong> el sol bajo ilumina las paredes verticales del valle desde el oeste — el momento más fotogénico. Sunset ~21:05. El valle inspiró a Tolkien para <strong>Rivendel</strong>.
+              <br><br>
+              <strong>Coste:</strong> gratis. Llevar linterna y agua.
+            </div>
+            <a class="activity-link" href="https://www.alltrails.com/trail/switzerland/bern/lauterbrunnen-lochbrucke-staubbachfall" target="_blank">alltrails ↗</a>
+            <a class="activity-link" href="https://maps.google.com/?q=Lauterbrunnen" target="_blank">map ↗</a>
+          </div>
+        </div>
+
+        <div class="extras-block">
+          <div class="extras-title">★ Extras opcionales del día</div>
+          <div class="activity">
+            <div class="activity-time">ALT</div>
+            <div class="activity-content">
+              <div class="activity-name"><span class="tag tag-extra">OPCIONAL</span> <span class="tag tag-town">PUEBLO</span> Unterseen — casco antiguo</div>
+              <div class="activity-desc">
+                <strong>Qué es:</strong> pueblo adyacente a Interlaken, con plaza histórica medieval de casas de madera. <strong>Mucho más pintoresco que el centro turístico de Interlaken</strong>. Apenas a 5 min de Interlaken.
+                <br><br>
+                <strong>Cuándo usarlo:</strong> si llegás con tiempo extra o si tu hike se complica por clima — quick parada antes de Lauterbrunnen para conocer la zona. Gratis, 30 min lo recorrés.
+              </div>
+              <a class="activity-link" href="https://maps.google.com/?q=Unterseen+Altstadt" target="_blank">map ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-side">
+        <div class="side-card bad-weather">
+          <div class="side-title bad-weather">Si llegás con lluvia fuerte</div>
+          <div class="side-content">Saltar el hike (paredes mojadas resbalan, gallery puede cerrar). Caminata corta por el pueblo, ver Staubbachfall desde abajo, cena temprano en van.</div>
+        </div>
+        <div class="side-card tip">
+          <div class="side-title tip">Si llegás antes</div>
+          <div class="side-content">Hike más relajado y café antes en Hotel Oberland (terraza con vista al Staubbachfall).</div>
+        </div>
+        <div class="side-card sleep">
+          <div class="side-title sleep">Dormir esta noche</div>
+          <div class="sleep-spot">
+            <div class="sleep-spot-name">Lütschental — Park4Night</div>
+            <div class="sleep-spot-info">Entre Lauterbrunnen y Grindelwald · CHF 40 · ducha</div>
+          </div>
+          <div class="side-content" style="margin-top: 8px; font-size: 12px;">
+            <a href="https://park4night.com/en/place/588695" target="_blank">park4night ↗</a> · Alt: Camping Jungfrau (~CHF 50, walking al hike).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-nav-bottom">
+      <button class="day-nav-btn disabled">← Anterior</button>
+      <button class="day-nav-btn" data-jump="day2">Día 2 →</button>
+    </div>
+  </div>
+
+  <!-- ============ DAY 2 ============ -->
+  <div class="tab-pane" id="day2">
+    <div class="day-hero day-rain">
+      <div class="day-big-num">02</div>
+      <div class="day-title-wrap">
+        <div class="day-date">Miércoles 20 mayo · Día de agua</div>
+        <h3 class="day-title">Cascadas y desfiladeros</h3>
+        <div class="day-subtitle">Cascadas indoor + desfiladeros · ~70 km</div>
+      </div>
+      <div class="day-weather-block">
+        <div class="icon">🌧️</div>
+        <div class="temp">13° / 4°</div>
+        <div class="cond">Chubascos</div>
+      </div>
+    </div>
+
+    <div class="day-body">
+      <div class="day-plan">
+        <div class="plan-header">Plan del día</div>
+        <div class="activity">
+          <div class="activity-time">09:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-water">CASCADAS</span> Trümmelbachfälle</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> recorrer las <strong>10 cascadas DENTRO de la montaña</strong>. Se accede por túnel + ascensor excavado en roca, bajás por pasarelas talladas junto al agua.
+              <br><br>
+              <strong>Especial:</strong> el agua procede del deshielo del <strong>Jungfrau, Mönch y Eiger</strong>. Única cascada del mundo accesible dentro de un macizo. Mejor en lluvia: no te mojás casi y el caudal es brutal.
+              <br><br>
+              <strong>Tiempo:</strong> 1–1.5h · <strong>Coste:</strong> CHF 14 · <strong>Parking:</strong> gratis.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Trümmelbachfälle" target="_blank">map ↗</a>
+            <a class="activity-link" href="https://truemmelbachfaelle.ch/en/" target="_blank">web ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">11:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">DRIVE</span> Lauterbrunnen → Meiringen</div>
+            <div class="activity-desc">~1h por autopista bordeando lago Brienz. Almuerzo en van en algún parking del lago.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">13:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-water">DESFILADERO</span> Aareschlucht</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> caminar dentro de un desfiladero de <strong>200m de profundidad</strong> esculpido por el río Aare. Pasarelas suspendidas + túneles excavados en la pared.
+              <br><br>
+              <strong>Formato:</strong> 1.4 km lineales. Ida-y-vuelta dentro del desfiladero (recomendado) o loop por arriba.
+              <br><br>
+              <strong>Tiempo:</strong> 1–1.5h · <strong>Coste:</strong> CHF 12 · <strong>Cubierto:</strong> ideal en lluvia.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Aareschlucht" target="_blank">map ↗</a>
+            <a class="activity-link" href="https://aareschlucht.ch/en/" target="_blank">web ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">15:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-water">CASCADAS</span> Reichenbachfälle</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> subir hasta la base. <strong>110m de caída total</strong>, una de las cascadas más altas de los Alpes.
+              <br><br>
+              <strong>Dos opciones:</strong>
+              <br>· <em>Funicular</em> (CHF 12 ida-vuelta) — 7 min, plataforma con vista. Recomendado.
+              <br>· <em>A pie</em> — sendero 1h, gratis. Solo con buen tiempo.
+              <br><br>
+              <strong>Curiosidad:</strong> escenario de "muerte" de Sherlock Holmes (vs Moriarty). Estatua del detective. Peregrinación para fans.
+              <br><br>
+              <strong>Tiempo:</strong> 1.5h.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Reichenbachfall" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">17:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-water">OPCIONAL</span> Rosenlauischlucht</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> drive corto (15 min) por carretera <strong>estrecha y con curvas</strong> hasta Rosenlaui. Pasarelas dentro de un cañón estrechísimo tallado por agua del glaciar.
+              <br><br>
+              <strong>Considerá saltarte hoy</strong> — vas a volver al valle el viernes con sol y podés hacerlo entonces. Hacelo ahora solo si tenés energía.
+              <br><br>
+              <strong>Tiempo:</strong> 1h · <strong>Coste:</strong> CHF 12.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Rosenlaui" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">19:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-sleep">DUCHA</span> Drive a Camping Jungfrau</div>
+            <div class="activity-desc">~1h back to Lauterbrunnen. Noche de servicios: ducha caliente, recarga eléctrica, tanques.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-side">
+        <div class="side-card tip">
+          <div class="side-title tip">Si para de llover temprano</div>
+          <div class="side-content">Sumar <strong>Giessbachfälle</strong> al final (parking + paseo corto). Hacer Rosenlauischlucht sí o sí.</div>
+        </div>
+        <div class="side-card sleep">
+          <div class="side-title sleep">Dormir · NOCHE DE LUJO</div>
+          <div class="sleep-spot">
+            <div class="sleep-spot-name">Camping Jungfrau — Lauterbrunnen</div>
+            <div class="sleep-spot-info">Abre 1 mayo · ~CHF 45-55 · ducha · WiFi · grocery</div>
+          </div>
+          <div class="side-content" style="margin-top: 8px; font-size: 12px;">
+            <a href="https://www.campingjungfrau.swiss/en" target="_blank">web ↗</a> · Reservá antes, popular.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-nav-bottom">
+      <button class="day-nav-btn" data-jump="day1">← Día 1</button>
+      <button class="day-nav-btn" data-jump="day3">Día 3 →</button>
+    </div>
+  </div>
+
+  <!-- ============ DAY 3 ============ -->
+  <div class="tab-pane" id="day3">
+    <div class="day-hero day-good">
+      <div class="day-big-num">03</div>
+      <div class="day-title-wrap">
+        <div class="day-date">Jueves 21 mayo · Hike día</div>
+        <h3 class="day-title">First → Bachalpsee</h3>
+        <div class="day-subtitle">Cresta panorámica + lago alpino + pueblo del lago · ~30 km</div>
+      </div>
+      <div class="day-weather-block">
+        <div class="icon">⛅</div>
+        <div class="temp">14° / 5°</div>
+        <div class="cond">Soleado parcial</div>
+      </div>
+    </div>
+
+    <div class="day-body">
+      <div class="day-plan">
+        <div class="plan-header">Plan del día</div>
+        <div class="activity">
+          <div class="activity-time">09:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">PUEBLO</span> Grindelwald</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> antes de subir al teleférico, vuelta por el pueblo (15-20 min). <strong>Grindelwald representa la imagen postal de Suiza</strong>: casitas verdes de madera, picos altísimos nevados (Eiger directo arriba), cascadas y ríos.
+              <br><br>
+              Estacionar en el <strong>Grindelwald Terminal</strong>. Parking pago (~CHF 8/día). Tickets ahí.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Grindelwald+Terminal" target="_blank">map ↗</a>
+            <a class="activity-link" href="https://www.jungfrau.ch/en-gb/firstbahn/" target="_blank">tickets ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">10:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-view">TELECABINA</span> Firstbahn → First 2168m</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> subida en telecabina ~25 min hasta 2168m. Vista a Eiger / Wetterhorn / Schreckhorn.
+              <br><br>
+              <strong>Coste:</strong> CHF 76 ida-vuelta · 50% off con Half Fare Card.
+              <br><br>
+              <strong>Antes del hike, GRATIS:</strong> el <strong>First Cliff Walk</strong> — pasarela construida en la pared del acantilado, suspendida en el aire. Entrada gratuita, ~15 min. Uno de los miradores más conocidos de Suiza.
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">11:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-hike">HIKE</span> First → Bachalpsee → vuelta</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> sendero de cresta hasta uno de los lagos alpinos más famosos de Suiza por su reflejo del Eiger.
+              <br><br>
+              <strong>Datos:</strong> 6 km ida-vuelta · ~3h total · desnivel suave. Vistas brutales <strong>desde el principio hasta el final</strong>.
+              <br><br>
+              ⚠️ <strong>Mayo:</strong> posibles parches de nieve cerca del lago (2265m). Llevar botas impermeables.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Bachalpsee" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">15:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-water">CASCADAS</span> Giessbachfälle</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> bajar al lago Brienz, parking junto a cascadas + caminata corta (5 min). <strong>14 escalones, 500m altura total</strong>, caen directo al lago Brienz desde lo alto del bosque.
+              <br><br>
+              <strong>Coste:</strong> gratis. Hotel histórico arriba con café.
+              <br><br>
+              <strong>Tiempo:</strong> 1h.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Giessbachfälle" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">17:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">PUEBLO</span> Iseltwald (lago Brienz)</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> drive scenic de 10 min. <strong>Pequeño pueblo tranquilo a orillas del lago Brienz</strong>. Pasear, ver casitas pintorescas, sentarse en café con vista a aguas turquesas glaciales.
+              <br><br>
+              <strong>Por qué vale:</strong> color verde-turquesa por sedimento glacial — único. Escena famosa de "Crash Landing on You" se grabó acá.
+              <br><br>
+              <strong>Tiempo:</strong> 45 min · parking ~CHF 6.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Iseltwald" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="extras-block">
+          <div class="extras-title">★ Extras opcionales del día</div>
+          <div class="activity">
+            <div class="activity-time">ALT</div>
+            <div class="activity-content">
+              <div class="activity-name"><span class="tag tag-extra">OPCIONAL</span> <span class="tag tag-hike">HIKE ALT</span> Hinterburgseeli (desde Axalp)</div>
+              <div class="activity-desc">
+                <strong>Qué es:</strong> hike fácil-medio por pastos y bosques sobre el lago Brienz hasta un <strong>lago de montaña verde-azul a 1515m</strong>. Encaja perfecto con tu perfil "bosques tranquilos". Mejor temporada mayo-septiembre.
+                <br><br>
+                <strong>Cuándo usarlo:</strong> alternativa a First si las nubes están muy bajas (Bachalpsee a 2265m queda en nubes pero Hinterburgseeli a 1515m no). Acceso por carretera desde Brienz hasta Axalp + caminata. ~3h ida-vuelta.
+                <br><br>
+                <strong>Combinable con:</strong> <strong>Schnitzlerweg Axalp</strong> — sendero corto con esculturas de madera talladas (cultura local Brienz).
+              </div>
+              <a class="activity-link" href="https://maps.google.com/?q=Hinterburgseeli+Axalp" target="_blank">map ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-side">
+        <div class="side-card bad-weather">
+          <div class="side-title bad-weather">Si nubes bajas</div>
+          <div class="side-content">Saltarse First (no se ve nada arriba). Plan B: <strong>Hinterburgseeli</strong> (ver opcional arriba) o <strong>Harder Kulm circular hike</strong>, o <strong>Rosenlaui → Schwarzwaldalp</strong>.</div>
+        </div>
+        <div class="side-card sleep">
+          <div class="side-title sleep">Dormir esta noche</div>
+          <div class="sleep-spot">
+            <div class="sleep-spot-name">Iseltwald o Brienzersee P4N</div>
+            <div class="sleep-spot-info">Free/donation · spots en orilla · sin servicios</div>
+          </div>
+          <div class="side-content" style="margin-top: 8px; font-size: 12px;">⚠️ Iseltwald aumentó controles 2026. Confirmar reviews recientes. Alt: granja con donación zona Brienz.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-nav-bottom">
+      <button class="day-nav-btn" data-jump="day2">← Día 2</button>
+      <button class="day-nav-btn" data-jump="day4">Día 4 →</button>
+    </div>
+  </div>
+
+  <!-- ============ DAY 4 ============ -->
+  <div class="tab-pane" id="day4">
+    <div class="day-hero day-best">
+      <div class="day-big-num">04</div>
+      <div class="day-title-wrap">
+        <div class="day-date">Viernes 22 mayo · El día estrella</div>
+        <h3 class="day-title">Grimselpass + Rosenlaui valley</h3>
+        <div class="day-subtitle">Drive de montaña + valle idílico · ~120 km</div>
+      </div>
+      <div class="day-weather-block">
+        <div class="icon">☀️</div>
+        <div class="temp">15° / 5°</div>
+        <div class="cond">Soleado pleno</div>
+      </div>
+    </div>
+
+    <div class="day-body">
+      <div class="day-plan">
+        <div class="plan-header">Plan del día</div>
+        <div class="activity">
+          <div class="activity-time">09:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">DRIVE</span> Brienzersee → Innertkirchen</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> salir temprano. Orilla del lago Brienz hacia el este, pasar Meiringen, subir por Innertkirchen.
+              <br><br>
+              <strong>Tiempo:</strong> ~50 min. Café parando en área de descanso del lago.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Innertkirchen" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">11:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">PASO</span> Grimselpass — la subida</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> uno de los drives alpinos más espectaculares de Suiza. Curvas tipo herradura, represas, lagos artificiales turquesa, glaciares.
+              <br><br>
+              <strong>Paradas obligatorias:</strong>
+              <br>· <strong>Räterichsbodensee</strong> — primer lago turquesa intenso.
+              <br>· <strong>Grimselsee + represa</strong> — parking gratis, mirador.
+              <br>· <strong>Paso Grimsel (cima)</strong> 2165m — Hospiz, restaurante, lago "Totesee".
+              <br><br>
+              <strong>Coste:</strong> gratis. <strong>Tiempo:</strong> ~3-4h con paradas.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Grimsel+Pass" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">13:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-view">PAUSA</span> Cima del paso</div>
+            <div class="activity-desc">
+              Paseo alrededor del <strong>Totesee</strong> (15 min). Vistas 360° de glaciares. Buen punto para parar a comer si querés.
+            </div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">15:30</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-hike">VALLE</span> Rosenlaui (de regreso)</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> en la bajada, desvío 20 min al <strong>valle de Rosenlaui</strong>. <strong>Uno de los lugares más bonitos de la zona</strong> — prados verdes, altas montañas, río salvaje, glaciar colgante.
+              <br><br>
+              <strong>Caminata:</strong> <strong>Rosenlaui → Schwarzwaldalp</strong> (~2h ida-vuelta, bosques tranquilos). O solo paseo de 30 min mirando el valle.
+              <br><br>
+              <strong>Coste:</strong> gratis (parking ~CHF 5).
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Rosenlaui+valley" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">19:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">PARADA</span> Brienz pueblo</div>
+            <div class="activity-desc">Parar en <strong>Brienz pueblo</strong> volviendo del Grimsel. Sunset junto al lago. Opciones de qué probar acá: ver tab <strong>Comida</strong>.</div>
+          </div>
+        </div>
+
+        <div class="extras-block">
+          <div class="extras-title">★ Extras opcionales del día</div>
+          <div class="activity">
+            <div class="activity-time">ALT</div>
+            <div class="activity-content">
+              <div class="activity-name"><span class="tag tag-extra">OPCIONAL</span> <span class="tag tag-culture">CULTURA</span> Ballenberg Open-Air Museum</div>
+              <div class="activity-desc">
+                <strong>Qué es:</strong> <strong>Único museo al aire libre de Suiza</strong>. +100 edificios históricos auténticos trasladados de todo el país sobre 66 hectáreas. 200+ animales de granja. Artesanos en vivo demostrando oficios tradicionales (panadería, queso, tallado, herrería, tejido).
+                <br><br>
+                <strong>Cuándo usarlo:</strong> después del Grimsel, antes de o en lugar de Brienz pueblo. Está en <strong>Hofstetten, junto a Brienz</strong>. Si querés el día más cultural (no solo paisaje), este es el plan.
+                <br><br>
+                <strong>Datos:</strong> abierto 9 abr-1 nov, diario 10-17h · CHF ~32 · <strong>20% off con Camping Card BO</strong> · 3-4h mínimo para recorrerlo bien.
+              </div>
+              <a class="activity-link" href="https://www.ballenberg.ch/en/" target="_blank">web ↗</a>
+              <a class="activity-link" href="https://maps.google.com/?q=Ballenberg+Open+Air+Museum" target="_blank">map ↗</a>
+            </div>
+          </div>
+          <div class="activity">
+            <div class="activity-time">ALT</div>
+            <div class="activity-content">
+              <div class="activity-name"><span class="tag tag-extra">OPCIONAL</span> <span class="tag tag-culture">CULTURA</span> Brienz tallado en madera</div>
+              <div class="activity-desc">
+                <strong>Qué es:</strong> Brienz es la <strong>capital suiza del tallado en madera</strong> desde 1884. Tiene el <strong>Swiss Woodcarving Museum</strong> (único del país) y talleres visitables donde podés ver artesanos trabajando.
+                <br><br>
+                <strong>Cuándo usarlo:</strong> sumar al stop en Brienz pueblo después del Café Mary's. 30-45 min extra. Si te tira el componente artesanal/tradicional.
+                <br><br>
+                <strong>Coste:</strong> museo CHF 10 · talleres gratis (entrar y mirar).
+              </div>
+              <a class="activity-link" href="https://maps.google.com/?q=Swiss+Woodcarving+Museum+Brienz" target="_blank">map ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-side">
+        <div class="side-card bad-weather">
+          <div class="side-title bad-weather">Si Grimsel cierra por nieve</div>
+          <div class="side-content">Plan B: <strong>Jaunpass + Lauenensee</strong> (oeste, abierto todo el año). O dedicate día completo a <strong>Ballenberg + Brienz + Iseltwald</strong> (ver opcionales). Verificar en <a href="https://www.alpen-paesse.ch/" target="_blank">alpen-paesse.ch</a>.</div>
+        </div>
+        <div class="side-card sleep">
+          <div class="side-title sleep">Dormir esta noche</div>
+          <div class="sleep-spot">
+            <div class="sleep-spot-name">Innertkirchen / valle del Aare</div>
+            <div class="sleep-spot-info">Grillplatz o granjas · CHF 0-15 · fuera de zona turística</div>
+          </div>
+          <div class="side-content" style="margin-top: 8px; font-size: 12px;">
+            <strong>Estrategia:</strong> alejarse 30-40 min al este de Brienz, donde el cantón Bern permite pernocta. Filtrar P4N por "Grillplatz" o granjas. <strong>Alternativa épica:</strong> dormir cerca del paso Grimsel (parking Hospiz tolerado, pasos de montaña casi siempre OK).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-nav-bottom">
+      <button class="day-nav-btn" data-jump="day3">← Día 3</button>
+      <button class="day-nav-btn" data-jump="day5">Día 5 →</button>
+    </div>
+  </div>
+
+  <!-- ============ DAY 5 ============ -->
+  <div class="tab-pane" id="day5">
+    <div class="day-hero">
+      <div class="day-big-num">05</div>
+      <div class="day-title-wrap">
+        <div class="day-date">Sábado 23 mayo · Vuelta</div>
+        <h3 class="day-title">Última excursión → Bern</h3>
+        <div class="day-subtitle">4 opciones según clima: Schilthorn · Oeschinensee · Niederhorn · Lago Thun</div>
+      </div>
+      <div class="day-weather-block">
+        <div class="icon">⛅</div>
+        <div class="temp">14° / 4°</div>
+        <div class="cond">Variable</div>
+      </div>
+    </div>
+
+    <div class="day-body">
+      <div class="day-plan">
+        <div class="plan-header">Plan del día</div>
+        <div class="activity">
+          <div class="activity-time">AM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-view">OPCIÓN A · si sol</span> Mürren + Schilthorn</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> el Schilthorn (2970m) <strong>reabre el sábado 23</strong>. Subir desde Stechelberg.
+              <br><br>
+              <strong>Mürren:</strong> el <strong>pueblo de montaña habitado todo el año más alto del cantón de Berna</strong>. Casitas tradicionales, vistas espectaculares al Eiger/Mönch/Jungfrau. Famoso por parapente.
+              <br><br>
+              <strong>Piz Gloria (cima):</strong> restaurante giratorio (James Bond), vista 360°, plataforma exterior.
+              <br><br>
+              <strong>Coste:</strong> ~CHF 110 ida-vuelta hasta Piz Gloria (50% off con Half Fare Card). Solo a Mürren: ~CHF 50.
+              <br><br>
+              <strong>Tiempo:</strong> 3-4h. <strong>Reservar online</strong> — capacidad limitada por reapertura.
+            </div>
+            <a class="activity-link" href="https://schilthorn.ch/en/" target="_blank">tickets ↗</a>
+            <a class="activity-link" href="https://maps.google.com/?q=Mürren" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">AM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-hike">OPCIÓN B · ⭐ mi favorita</span> Oeschinensee (Kandersteg)</div>
+            <div class="activity-desc">
+              <strong>El plan:</strong> drive ~1h desde Lauterbrunnen a <strong>Kandersteg</strong> (al sur de Spiez). Telecabina hasta la estación alta + caminata fácil de 30 min al lago.
+              <br><br>
+              <strong>Oeschinensee</strong> está en el top 3 de lagos más bonitos de Suiza — aguas turquesas rodeado de paredes verticales y picos nevados. <strong>UNESCO World Heritage</strong>. Reabre 9 mayo 2026 (justo).
+              <br><br>
+              <strong>Datos:</strong>
+              <br>· Telecabina: <strong>reserva ONLINE obligatoria</strong> en oeschinensee.ch (cupos limitados desde 2026).
+              <br>· Coste: CHF 32 ida-vuelta · 50% off con Half Fare Card.
+              <br>· Tiempo: 3-4h total (telecabina + caminata + lago + vuelta).
+              <br>· Hike opcional desde el lago: panorama loop (~2h, fácil-media). El hike más alto está cerrado hasta junio por avalanchas.
+              <br><br>
+              <strong>Ventaja vs Schilthorn:</strong> no depende tanto de cielo despejado (el lago es bonito con nubes), más barato, menos masivo, queda <strong>de camino a Bern</strong> (no tenés que volver al norte).
+            </div>
+            <a class="activity-link" href="https://www.oeschinensee.ch/en/" target="_blank">tickets ↗</a>
+            <a class="activity-link" href="https://maps.google.com/?q=Oeschinensee+Kandersteg" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">AM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-view">OPCIÓN C · alt panorámica</span> Niederhorn (lago Thun)</div>
+            <div class="activity-desc">
+              <strong>Qué es:</strong> mirador a <strong>1963m</strong> con vista de 3 estrellas al Eiger / Mönch / Jungfrau + lago Thun. <strong>La mejor alternativa al Schilthorn cerrado</strong>. Funicular desde Beatenbucht (orilla norte lago Thun, ~30 min desde Interlaken).
+              <br><br>
+              <strong>Por qué considerarlo:</strong> abierto desde inicio de mayo (no depende de reapertura), <strong>menos turístico que Schilthorn</strong>, más barato. Arriba podés hacer el <strong>Niederhorn-Panoramaweg/Güggisgrat ridge trail</strong> — cresta panorámica que encaja con tu perfil.
+              <br><br>
+              <strong>Datos:</strong> funicular CHF ~52 ida-vuelta · descuento con <strong>Camping Card BO</strong>. ~3-4h total. Hike opcional ~2h adicional.
+            </div>
+            <a class="activity-link" href="https://niederhorn.ch/en/" target="_blank">web ↗</a>
+            <a class="activity-link" href="https://maps.google.com/?q=Niederhorn+Beatenbucht" target="_blank">map ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">AM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">OPCIÓN D · si todo cubierto</span> Drive Lago Thun + Sigriswil bridge</div>
+            <div class="activity-desc">
+              Si todo cubierto, drive relajado: <strong>vuelta al lago Thun</strong>. Orilla norte vía Beatenberg/Sigriswil/Oberhofen + sur por Spiez. Castillos en cada parada.
+              <br><br>
+              <strong>Parada obligatoria: Sigriswil Panoramabrücke</strong> — <strong>puente colgante peatonal de 340m de largo y 180m de alto</strong>, uno de los más largos para peatones de Europa. CHF 8 entrada. ~30 min. Vista al lago Thun y a las cumbres.
+              <br><br>
+              <strong>Otras paradas:</strong> Castillo de Spiez (península medieval con viñedos, CHF 12), casco viejo de Thun.
+              <br><br>
+              <strong>Tiempo:</strong> 4-5h con paradas. <strong>Coste:</strong> ~CHF 20 entradas.
+            </div>
+            <a class="activity-link" href="https://maps.google.com/?q=Sigriswil+Panoramabruecke" target="_blank">sigriswil ↗</a>
+            <a class="activity-link" href="https://maps.google.com/?q=Spiez+Castle" target="_blank">spiez ↗</a>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">14:00</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-drive">DRIVE</span> Thun → Bern</div>
+            <div class="activity-desc">~40 min autopista. Margen para limpieza/devolución de van.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">PM</div>
+          <div class="activity-content">
+            <div class="activity-name"><span class="tag tag-town">DEVOLUCIÓN</span> Van return en Bern</div>
+            <div class="activity-desc">Llenar tanque combustible cerca del lugar de devolución. Vaciar tanques.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-side">
+        <div class="side-card tip">
+          <div class="side-title tip">Si tenés tiempo extra en Bern</div>
+          <div class="side-content">Si te quedó algo del casco viejo: <strong>Bundesplatz</strong> (mercado sábado), <strong>Einstein-Haus</strong>, <strong>Rosengarten</strong> (mirador con vista a la ciudad).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-nav-bottom">
+      <button class="day-nav-btn" data-jump="day4">← Día 4</button>
+      <button class="day-nav-btn" data-jump="overview">Volver a Overview</button>
+    </div>
+  </div>
+
+  <footer class="outro">
+    <div>Plan · Berner Oberland · 19–23 mayo 2026</div>
+    <div>
+      <a href="https://www.meteoswiss.admin.ch/local-forecasts/interlaken/3800.html" target="_blank">MeteoSwiss</a> ·
+      <a href="https://www.alpen-paesse.ch/" target="_blank">Alpen-paesse</a> ·
+      <a href="https://park4night.com/" target="_blank">Park4Night</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+
+  function activate(tabId) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+    panes.forEach(p => p.classList.toggle('active', p.id === tabId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(t => {
+    t.addEventListener('click', () => activate(t.dataset.tab));
+  });
+
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => activate(btn.dataset.jump));
+  });
+
+  // Keyboard nav: left/right arrows
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const order = ['overview', 'comida', 'day1', 'day2', 'day3', 'day4', 'day5'];
+    const current = document.querySelector('.tab-pane.active').id;
+    const idx = order.indexOf(current);
+    if (e.key === 'ArrowRight' && idx < order.length - 1) activate(order[idx + 1]);
+    if (e.key === 'ArrowLeft' && idx > 0) activate(order[idx - 1]);
+  });
+})();
+</script>
+
+</body>
+</html>
